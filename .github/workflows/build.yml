@@ -1,4 +1,4 @@
-name: Build PracticeCore v5.0.1
+name: Build PracticeCore v5.0.2
 
 on:
   push:
@@ -20,6 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: 'maven'
 
       - name: Build JAR with Maven
         run: mvn -B package
@@ -27,5 +28,5 @@ jobs:
       - name: Upload PracticeCore JAR
         uses: actions/upload-artifact@v4
         with:
-          name: PracticeCore-5.0.1
-          path: target/PracticeCore-5.0.1.jar
+          name: PracticeCore-5.0.2
+          path: target/PracticeCore-*.jar
